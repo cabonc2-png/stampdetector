@@ -2,6 +2,8 @@
 
 Application Python pour scanner, détecter, découper et compresser automatiquement des timbres-poste.
 
+> 🚀 **Nouveau ?** Consultez le [Guide de Démarrage Rapide (QUICKSTART.md)](QUICKSTART.md) pour installer et utiliser l'application en 3 minutes !
+
 ## Fonctionnalités
 
 1. **Scanner** : Acquisition d'images avec choix du scanner et configuration des DPI (150/300/600/1200)
@@ -17,10 +19,33 @@ Application Python pour scanner, détecter, découper et compresser automatiquem
 
 ## Installation
 
+### 🚀 Installation CLÉ EN MAIN (Recommandé)
+
+**Étape 1** : Récupérer le projet
+```bash
+git clone <repository-url>
+cd stampdetector
+```
+
+**Étape 2** : Double-cliquez sur `install.bat`
+
+C'est tout ! Le script va automatiquement :
+- ✓ Vérifier Python
+- ✓ Créer l'environnement virtuel
+- ✓ Installer toutes les dépendances
+
+**Étape 3** : Lancer l'application
+
+Double-cliquez sur `launch.bat`
+
+---
+
+### 📋 Installation manuelle (Alternative)
+
 1. Cloner le repository :
 ```bash
 git clone <repository-url>
-cd stampdetector-ng
+cd stampdetector
 ```
 
 2. Créer un environnement virtuel :
@@ -31,12 +56,31 @@ venv\Scripts\activate
 
 3. Installer les dépendances :
 ```bash
-pip install -r requirements.txt
+pip install opencv-python numpy Pillow tqdm colorama
 ```
 
-4. Pour le support scanner sur Windows, décommenter dans `requirements.txt` :
-   - `pywin32` pour WIA (Windows Image Acquisition)
-   - ou `python-twain` pour le protocole TWAIN
+4. Lancer l'application :
+```bash
+python main.py
+```
+
+### 🖨️ Support scanner (Optionnel)
+
+Pour utiliser un scanner, après l'installation, activez l'environnement et installez :
+
+**Option 1 - WIA (recommandé)** :
+```bash
+venv\Scripts\activate
+pip install pywin32
+```
+
+**Option 2 - TWAIN** :
+```bash
+venv\Scripts\activate
+pip install python-twain
+```
+
+> **Note** : Le scanner n'est pas obligatoire. Vous pouvez utiliser des images existantes.
 
 ## Utilisation
 
@@ -73,7 +117,7 @@ python main.py --input scan.png --max-size 10
 ## Architecture du projet
 
 ```
-stampdetector-ng/
+stampdetector/
 ├── src/
 │   ├── __init__.py
 │   ├── scanner.py          # Gestion du scanner et acquisition
@@ -84,6 +128,9 @@ stampdetector-ng/
 ├── tests/                  # Tests unitaires
 ├── output/                 # Images traitées (auto-généré)
 ├── main.py                 # Point d'entrée principal
+├── install.bat             # 🚀 Installation automatique
+├── launch.bat              # 🚀 Lancement rapide
+├── install.ps1             # Installation PowerShell (alternative)
 ├── requirements.txt        # Dépendances
 ├── .gitignore             # Fichiers à ignorer
 └── README.md              # Ce fichier
