@@ -1,0 +1,18 @@
+# Image processing
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Scanner support (Windows)
+# Option 1: WIA (Windows Image Acquisition)
+# pywin32>=306  # Uncomment for Windows scanner support
+
+# Option 2: TWAIN protocol
+# python-twain>=2.2.0  # Uncomment for TWAIN scanner support
+
+# CLI and utilities
+tqdm>=4.65.0
+colorama>=0.4.6
+
+# Image optimization
+pillow-heif>=0.13.0  # For HEIF/HEIC support if needed
